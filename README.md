@@ -5,6 +5,10 @@
 
 详细编译与打包说明见 [BUILD.md](./BUILD.md)。
 
+## 获取 Hook 依赖
+
+普通克隆后，按 [Hook 依赖说明](docs/hook-submodules.md) 初始化两个子模块及 LSPlant 的编译依赖，再运行 Gradle。无需下载上游测试工程。
+
 ## Gradle 打包
 
 现在完整编译与打包流程已经整合到根工程，可直接在项目根目录执行：

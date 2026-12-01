@@ -464,7 +464,6 @@ public class MainActivity extends AppCompatActivity {
         return switch (hook_core) {
             case PatchConfig.HOOK_CORE_LSPLANT -> "LSPlant";
             case PatchConfig.HOOK_CORE_PINE -> "Pine";
-            case PatchConfig.HOOK_CORE_LSPLANT_NOINLINE -> "LSPlantNoInline";
             default -> "未知";
         };
     }

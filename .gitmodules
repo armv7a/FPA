@@ -1,0 +1,6 @@
+[submodule "third_party/lsplant"]
+	path = third_party/lsplant
+	url = https://github.com/LSPosed/LSPlant
+[submodule "third_party/pine"]
+	path = third_party/pine
+	url = https://github.com/canyie/pine

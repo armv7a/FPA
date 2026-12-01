@@ -33,7 +33,6 @@ rootProject.name = "FPA"
 include ':AppManager'
 
 include ':hook:lsplant'
-include ':hook:lsplantnoline'
 include ':hook:pine'
 
 include ':core:core'

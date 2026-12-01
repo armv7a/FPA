@@ -2,14 +2,18 @@
 
 本文说明如何从源码编译并打包 FPA。项目使用 Gradle 构建，Android 端为多模块工程，最终会由根工程的打包任务把各模块产物重新组装成完整 APK。
 
+## 初始化源码
+
+首次构建和切换版本后，按 [Hook 依赖说明](docs/hook-submodules.md) 的两条命令初始化官方源码及编译所需的嵌套依赖。GitHub 源码 ZIP 不包含这些内容。
+
 ## 环境要求
 
 - JDK 17
 - Android SDK
   - `compileSdkVersion`：36（AppManager）、34（core、hook、stub、wrapper）
   - `minSdkVersion`：30（AppManager）、29（core、loader）
-  - NDK：`26.2.11394342`（core）、`27.0.12077973`（lsplant、lsplantnoline）
-  - CMake：`3.22.1`（AppManager、core）、`3.30.0`（lsplant、lsplantnoline）
+  - NDK：`26.2.11394342`（core）、`29.0.14206865`（lsplant）
+  - CMake：`3.22.1`（AppManager、core）、`3.30.0`（lsplant）
 - 可访问 Maven Central、Google Maven 与 JitPack 的网络环境
 
 > 如果本机只安装了其它 3.30.x 版本的 CMake，可以通过 `-PfpaCmakeVersion=3.30.5` 覆盖 lsplant 使用的 CMake 版本。

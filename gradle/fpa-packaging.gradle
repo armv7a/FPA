@@ -6,7 +6,7 @@ import java.util.zip.ZipFile
 import java.util.zip.ZipInputStream
 import java.util.zip.ZipOutputStream
 
-ext.fpaHookLibs = ['lsplant', 'pine', 'lsplantnoline']
+ext.fpaHookLibs = ['lsplant', 'pine']
 ext.fpaWrapperLibs = ['xp89', 'xp100', 'xp101', 'xp102']
 
 ext.getFpaStringProperty = { List<String> names, String defaultValue = null ->
@@ -391,8 +391,7 @@ def fpaPackagingDependencies = [
         ':wrapper:xp101:assembleRelease',
         ':wrapper:xp102:assembleRelease',
         ':hook:lsplant:assembleRelease',
-        ':hook:pine:assembleRelease',
-        ':hook:lsplantnoline:assembleRelease'
+        ':hook:pine:assembleRelease'
 ]
 
 tasks.register('buildFpaReleaseArtifacts') {

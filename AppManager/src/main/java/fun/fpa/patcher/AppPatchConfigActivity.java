@@ -144,7 +144,6 @@ public class AppPatchConfigActivity extends AppCompatActivity {
         contentBinding.tvAppName.setText(applicationInfo.loadLabel(getPackageManager()));
         contentBinding.rbCoreLsplant.setChecked(patchConfig.hook_core == PatchConfig.HOOK_CORE_LSPLANT);
         contentBinding.rbCorePine.setChecked(patchConfig.hook_core == PatchConfig.HOOK_CORE_PINE);
-        contentBinding.rbCoreLsplantNoinline.setChecked(patchConfig.hook_core == PatchConfig.HOOK_CORE_LSPLANT_NOINLINE);
         contentBinding.rbBypassDisable.setChecked(patchConfig.bypass_sign_type == PatchConfig.BYPASS_SIGN_DISABLE);
         contentBinding.rbBypassSeccomp.setChecked(patchConfig.bypass_sign_type == PatchConfig.BYPASS_SIGN_SECCOMP);
         contentBinding.rbBypassHook.setChecked(patchConfig.bypass_sign_type == PatchConfig.BYPASS_SIGN_HOOK);
@@ -266,8 +265,6 @@ public class AppPatchConfigActivity extends AppCompatActivity {
                 patchConfig.hook_core = PatchConfig.HOOK_CORE_LSPLANT;
             } else if (contentBinding.rbCorePine.isChecked()) {
                 patchConfig.hook_core = PatchConfig.HOOK_CORE_PINE;
-            } else if (contentBinding.rbCoreLsplantNoinline.isChecked()) {
-                patchConfig.hook_core = PatchConfig.HOOK_CORE_LSPLANT_NOINLINE;
             }
 
             if (contentBinding.rbBypassDisable.isChecked()) {

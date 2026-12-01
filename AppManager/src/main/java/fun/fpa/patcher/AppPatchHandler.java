@@ -338,9 +338,6 @@ public class AppPatchHandler {
         }else if (config.hook_core == PatchConfig.HOOK_CORE_PINE){
             ins =  AppPatchHandler.class.getClassLoader().getResourceAsStream("extra/pine.so");
             insDex =  AppPatchHandler.class.getClassLoader().getResourceAsStream("extra/pine.dex");
-        }else if (config.hook_core == PatchConfig.HOOK_CORE_LSPLANT_NOINLINE){
-            ins =  AppPatchHandler.class.getClassLoader().getResourceAsStream("extra/lsplantnoline.so");
-            insDex =  AppPatchHandler.class.getClassLoader().getResourceAsStream("extra/lsplantnoline.dex");
         }else {
             throw new IllegalStateException("不应该执行到这里");
         }
@@ -456,9 +453,6 @@ public class AppPatchHandler {
         }else if (config.hook_core == PatchConfig.HOOK_CORE_PINE){
             ins =  AppPatchHandler.class.getClassLoader().getResourceAsStream("extra/pine.so");
             insDex =  AppPatchHandler.class.getClassLoader().getResourceAsStream("extra/pine.dex");
-        }else if (config.hook_core == PatchConfig.HOOK_CORE_LSPLANT_NOINLINE){
-            ins =  AppPatchHandler.class.getClassLoader().getResourceAsStream("extra/lsplantnoline.so");
-            insDex =  AppPatchHandler.class.getClassLoader().getResourceAsStream("extra/lsplantnoline.dex");
         }else {
             throw new IllegalStateException("不应该执行到这里");
         }

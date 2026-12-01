@@ -102,7 +102,6 @@
     <string name="patch_app_name_placeholder">FPA_App_Signature</string>
     <string name="patch_hook_core">Hook核心</string>
     <string name="patch_hook_core_lsplant">LSPlant</string>
-    <string name="patch_hook_core_lsplant_noinline">LSPlant(无内联)</string>
     <string name="patch_hook_core_pine">Pine</string>
     <string name="patch_bypass_scheme">过签方案</string>
     <string name="patch_bypass_none">none</string>

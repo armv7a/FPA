@@ -28,9 +28,13 @@ android {
         targetCompatibility JavaVersion.VERSION_1_8
     }
 
+    packaging {
+        jniLibs.excludes += ['**/armeabi-v7a/**', '**/libpine-enhances.so']
+    }
     sourceSets {
         main {
-            jniLibs.srcDirs = ['src/main/jniLibs']
+            java.srcDir rootProject.file('third_party/pine/core/src/main/java')
+            jniLibs.srcDirs = [rootProject.file('third_party/pine/prebuilt')]
         }
     }
 }

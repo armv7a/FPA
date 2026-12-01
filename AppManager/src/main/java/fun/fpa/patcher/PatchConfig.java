@@ -8,7 +8,6 @@ import java.util.List;
 public class PatchConfig {
     public static final int HOOK_CORE_LSPLANT = 0;
     public static final int HOOK_CORE_PINE = 1;
-    public static final int HOOK_CORE_LSPLANT_NOINLINE = 2;
     public static final int BYPASS_SIGN_DISABLE = 0;
     public static final int BYPASS_SIGN_SECCOMP = 1;
     public static final int BYPASS_SIGN_HOOK = 2;
@@ -37,7 +36,7 @@ public class PatchConfig {
 
     public static int normalizeHookCore(int hookCore) {
         return switch (hookCore) {
-            case HOOK_CORE_LSPLANT, HOOK_CORE_PINE, HOOK_CORE_LSPLANT_NOINLINE -> hookCore;
+            case HOOK_CORE_LSPLANT, HOOK_CORE_PINE -> hookCore;
             default -> HOOK_CORE_LSPLANT;
         };
     }

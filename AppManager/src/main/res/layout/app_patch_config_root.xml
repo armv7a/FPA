@@ -59,13 +59,6 @@
                         android:text="@string/patch_hook_core_lsplant" />
 
                     <com.google.android.material.chip.Chip
-                        android:id="@+id/rb_core_lsplant_noinline"
-                        style="@style/Widget.FPA.ChoiceChip"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/patch_hook_core_lsplant_noinline" />
-
-                    <com.google.android.material.chip.Chip
                         android:id="@+id/rb_core_pine"
                         style="@style/Widget.FPA.ChoiceChip"
                         android:layout_width="wrap_content"

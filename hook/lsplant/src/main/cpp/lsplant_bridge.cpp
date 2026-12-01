@@ -1,10 +1,7 @@
-#include <print>
+#include <memory>
 #include "jni.h"
 #include "lsplant.hpp"
 #include "android/log.h"
-
-
-#include "utils/hook_helper.hpp"
 
 #include "dobby.h"
 #include "elfutils/elf_util.h"
