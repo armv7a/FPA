@@ -9,7 +9,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
+import fun.fpa.ui.PageActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -26,7 +26,7 @@ import fun.fpa.databinding.ActivityLogViewerBinding;
 /**
  * LogViewerActivity 页面，负责界面展示与交互逻辑。
  */
-public class LogViewerActivity extends AppCompatActivity {
+public class LogViewerActivity extends PageActivity {
     private static final String EXTRA_TARGET_PACKAGE = "target_package";
     private static final String EXTRA_TARGET_LABEL = "target_label";
     private static final int PAGE_SIZE = 80;

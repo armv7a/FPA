@@ -36,9 +36,9 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name=".user.UserManagementActivity" />
-        <activity android:name=".patcher.AppPatchConfigActivity" />
-        <activity android:name=".log.LogViewerActivity" />
+        <activity android:name=".user.UserManagementActivity" android:theme="@style/Theme.FPA.Page" />
+        <activity android:name=".patcher.AppPatchConfigActivity" android:theme="@style/Theme.FPA.Page" />
+        <activity android:name=".log.LogViewerActivity" android:theme="@style/Theme.FPA.Page" />
 
         <activity android:name=".utils.SystemFileSelector$FileProxyAct"/>
 

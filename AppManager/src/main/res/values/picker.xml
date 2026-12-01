@@ -1,0 +1,5 @@
+<resources>
+    <plurals name="picker_result_count">
+        <item quantity="other">%1$d 个应用</item>
+    </plurals>
+</resources>

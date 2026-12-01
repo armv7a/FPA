@@ -10,7 +10,7 @@ import android.text.TextUtils;
 import android.widget.Toast;
 
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
+import fun.fpa.ui.PageActivity;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
@@ -33,7 +33,7 @@ import fun.fpa.utils.SystemFileSelector;
 /**
  * AppPatchConfigActivity 页面，负责界面展示与交互逻辑。
  */
-public class AppPatchConfigActivity extends AppCompatActivity {
+public class AppPatchConfigActivity extends PageActivity {
     private static final String EXTRA_SOURCE_APK_PATH = "source_apk_path";
     private static final String EXTRA_SPLIT_APK_PATHS = "split_apk_paths";
     private static final String EXTRA_HOOK_CORE = "hook_core";

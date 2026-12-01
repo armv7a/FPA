@@ -3,37 +3,59 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:focusableInTouchMode="true"
     android:fitsSystemWindows="true"
     android:orientation="vertical"
     android:paddingStart="16dp"
-    android:paddingTop="20dp"
+    android:paddingTop="4dp"
     android:paddingEnd="16dp"
     android:paddingBottom="16dp">
 
-    <TextView
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:accessibilityHeading="true"
-        android:text="@string/picker_title"
-        android:textAppearance="?attr/textAppearanceHeadlineSmall"
-        android:textColor="?attr/colorOnSurface" />
+        android:layout_marginBottom="8dp"
+        android:gravity="center_vertical"
+        android:minHeight="56dp">
+
+        <ImageButton
+            android:id="@+id/picker_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/abc_action_bar_up_description"
+            android:src="?attr/homeAsUpIndicator"
+            android:tint="?attr/colorOnSurface" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:accessibilityHeading="true"
+            android:text="@string/picker_title"
+            android:textAppearance="?attr/textAppearanceTitleLarge"
+            android:textColor="?attr/colorOnSurface" />
+    </LinearLayout>
 
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:hint="@string/search_apps_hint"
-        app:boxBackgroundMode="filled"
+        app:boxBackgroundMode="outline"
+        app:endIconMode="clear_text"
         app:boxCornerRadiusBottomEnd="20dp"
         app:boxCornerRadiusBottomStart="20dp"
         app:boxCornerRadiusTopEnd="20dp"
         app:boxCornerRadiusTopStart="20dp"
-        app:startIconDrawable="@android:drawable/ic_menu_search">
+        app:startIconDrawable="@drawable/ic_picker_search">
 
         <com.google.android.material.textfield.TextInputEditText
             android:id="@+id/applist_root_search_edit"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:imeOptions="actionDone"
             android:inputType="text"
             android:maxLines="1"
             android:singleLine="true" />
@@ -49,6 +71,14 @@
         android:text="@string/picker_show_system" />
 
     <TextView
+        android:id="@+id/picker_count"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingVertical="4dp"
+        android:textAppearance="?attr/textAppearanceLabelLarge"
+        android:textColor="?attr/colorPrimary" />
+
+    <TextView
         android:id="@+id/empty_results"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -61,7 +91,8 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/applist_root_list"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:layout_marginTop="4dp"
         android:clipToPadding="false"
         android:paddingBottom="8dp" />

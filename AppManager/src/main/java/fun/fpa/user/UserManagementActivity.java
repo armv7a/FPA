@@ -11,7 +11,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
+import fun.fpa.ui.PageActivity;
 
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -45,7 +45,7 @@ import fun.fpa.databinding.ItemUserManageUserBinding;
 /**
  * 多用户管理页面，负责查看模块或已处理应用在各用户下的安装情况，并执行补装操作。
  */
-public class UserManagementActivity extends AppCompatActivity {
+public class UserManagementActivity extends PageActivity {
     private static final String STATE_SELECTED_TAB = "selected_tab";
 
     private ActivityUserManagementBinding binding;

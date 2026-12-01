@@ -41,4 +41,8 @@
     </style>
 
     <style name="Theme.FPA" parent="Base.Theme.FPA" />
+
+    <style name="Theme.FPA.Page" parent="Theme.FPA">
+        <item name="android:windowAnimationStyle">@style/FpaActivityMotion</item>
+    </style>
 </resources>

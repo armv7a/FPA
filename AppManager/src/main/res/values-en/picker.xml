@@ -1,0 +1,6 @@
+<resources>
+    <plurals name="picker_result_count">
+        <item quantity="one">%1$d app</item>
+        <item quantity="other">%1$d apps</item>
+    </plurals>
+</resources>

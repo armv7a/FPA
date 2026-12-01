@@ -19,7 +19,7 @@ import java.util.List;
 import java.util.Locale;
 
 import fun.fpa.R;
-import fun.fpa.databinding.ApplistItemBinding;
+import fun.fpa.databinding.PickerAppRowBinding;
 import fun.fpa.databinding.ApplistRootBinding;
 import fun.fpa.provider.IAppInfoProvider;
 
@@ -59,7 +59,7 @@ public class AppSelectDialog {
         Dialog full_screen_dialog = new Dialog(mContext, R.style.Theme_FPA_Dialog_FullScreen);
 
         ApplistRootBinding rootBinding = ApplistRootBinding.inflate(LayoutInflater.from(mContext), new FrameLayout(mContext), false);
-        ViewGroup root = (ViewGroup) rootBinding.getRoot();
+        rootBinding.pickerBack.setOnClickListener(v -> full_screen_dialog.dismiss());
 
         var adapter = new RecyclerView.Adapter<>() {
             /**
@@ -68,7 +68,7 @@ public class AppSelectDialog {
             @NonNull
             @Override
             public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-                ApplistItemBinding itemBinding = ApplistItemBinding.inflate(LayoutInflater.from(mContext), parent, false);
+                PickerAppRowBinding itemBinding = PickerAppRowBinding.inflate(LayoutInflater.from(mContext), parent, false);
                 return new RecyclerView.ViewHolder(itemBinding.getRoot()) {
                 };
             }
@@ -79,7 +79,7 @@ public class AppSelectDialog {
             @Override
             public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
                 IAppInfoProvider.AppInfo appInfo = visibleApps.get(position);
-                ApplistItemBinding item = ApplistItemBinding.bind(holder.itemView);
+                PickerAppRowBinding item = PickerAppRowBinding.bind(holder.itemView);
 
                 item.appitemName.setText(appInfo.name);
                 item.appitemVersion.setText(mContext.getString(R.string.main_app_version_format, appInfo.versionName, String.valueOf(appInfo.versionCode)));
@@ -113,6 +113,8 @@ public class AppSelectDialog {
                 if (matches(app.isSystemApp, app.name, app.packageName, includeSystem, query)) visibleApps.add(app);
             }
             adapter.notifyDataSetChanged();
+            int count = visibleApps.size();
+            rootBinding.pickerCount.setText(mContext.getResources().getQuantityString(R.plurals.picker_result_count, count, count));
             rootBinding.emptyResults.setVisibility(visibleApps.isEmpty() ? View.VISIBLE : View.GONE);
         };
         rootBinding.showSystemApps.setOnCheckedChangeListener((button, checked) -> applyFilters.run());
@@ -143,7 +145,7 @@ public class AppSelectDialog {
             }
         });
 
-        full_screen_dialog.setContentView(root);
+        full_screen_dialog.setContentView(rootBinding.getRoot());
         full_screen_dialog.show();
     }
 

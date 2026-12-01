@@ -61,8 +61,21 @@
         <item name="shapeAppearance">@style/ShapeAppearance.FPA.Medium</item>
     </style>
 
+    <style name="FpaActivityMotion" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/fpa_page_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/fpa_page_cover</item>
+        <item name="android:activityCloseEnterAnimation">@anim/fpa_page_reveal</item>
+        <item name="android:activityCloseExitAnimation">@anim/fpa_page_exit</item>
+    </style>
+
+    <style name="FpaDialogMotion" parent="@android:style/Animation.Dialog">
+        <item name="android:windowEnterAnimation">@anim/fpa_page_enter</item>
+        <item name="android:windowExitAnimation">@anim/fpa_page_exit</item>
+    </style>
+
     <style name="Theme.FPA.Dialog.FullScreen" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:windowIsFloating">false</item>
+        <item name="android:windowAnimationStyle">@style/FpaDialogMotion</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowBackground">@color/fpa_background</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
