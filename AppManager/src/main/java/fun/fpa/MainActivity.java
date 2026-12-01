@@ -2,14 +2,10 @@ package fun.fpa;
 
 import android.app.ProgressDialog;
 import android.content.ComponentName;
-import android.content.Context;
 import android.content.res.ColorStateList;
 import android.content.Intent;
 import android.content.ServiceConnection;
-import android.graphics.Canvas;
 import android.graphics.Color;
-import android.graphics.Paint;
-import android.graphics.Rect;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
@@ -17,7 +13,6 @@ import android.os.Handler;
 import android.os.IBinder;
 import android.os.Looper;
 import android.provider.Settings;
-import android.util.AttributeSet;
 import android.text.TextUtils;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -25,7 +20,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -197,10 +191,6 @@ public class MainActivity extends AppCompatActivity {
         }else if (ShizukuHelper.isEnabled() && ShizukuHelper.hasPermission()){
             createBindShizukuService();
         }
-
-        RelativeLayout root = binding.main;
-        WatermarkView mark = new WatermarkView(this);
-        root.addView(mark,1,  new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
 
         showDebugBuildNotice();
     }
@@ -503,102 +493,4 @@ public class MainActivity extends AppCompatActivity {
         };
     }
 
-    /**
-     * 页面水印视图，用于在主界面平铺显示项目提示文案。
-     */
-    public class WatermarkView extends View {
-        private static final long WATERMARK_SWITCH_INTERVAL_MS = 3000L;
-        private final String[] watermarks = {
-                "免费软件,请勿倒卖，官方频道：https://t.me/QToolCI",
-                "仅供安全测试使用,禁止用于违法违规用途"
-        };
-        private final Handler handler = new Handler(Looper.getMainLooper());
-        private final Runnable switchWatermarkRunnable = new Runnable() {
-            @Override
-            public void run() {
-                watermarkIndex = (watermarkIndex + 1) % watermarks.length;
-                invalidate();
-                handler.postDelayed(this, WATERMARK_SWITCH_INTERVAL_MS);
-            }
-        };
-        private Paint paint;
-        private int watermarkIndex = 0;
-
-        /**
-         * 创建水印视图并初始化默认画笔配置。
-         */
-        public WatermarkView(Context context) {
-            super(context);
-            init();
-        }
-
-        /**
-         * 从布局属性创建水印视图并初始化默认画笔配置。
-         */
-        public WatermarkView(Context context, AttributeSet attrs) {
-            super(context, attrs);
-            init();
-        }
-
-        /**
-         * 初始化水印文本的颜色、字号、透明度和对齐方式。
-         */
-        private void init() {
-            paint = new Paint();
-            paint.setColor(Color.GRAY);
-            paint.setTextSize(30);
-            paint.setAntiAlias(true);
-            paint.setAlpha(100);
-            paint.setTextAlign(Paint.Align.LEFT);
-        }
-
-        @Override
-        protected void onAttachedToWindow() {
-            super.onAttachedToWindow();
-            handler.removeCallbacks(switchWatermarkRunnable);
-            handler.postDelayed(switchWatermarkRunnable, WATERMARK_SWITCH_INTERVAL_MS);
-        }
-
-        @Override
-        protected void onDetachedFromWindow() {
-            handler.removeCallbacks(switchWatermarkRunnable);
-            super.onDetachedFromWindow();
-        }
-
-        /**
-         * 以倾斜平铺的方式在整个页面背景上绘制水印。
-         */
-        @Override
-        protected void onDraw(Canvas canvas) {
-            super.onDraw(canvas);
-            int width = getWidth();
-            int height = getHeight();
-
-            // 设置斜角度数
-            float angle = -30; // 负值表示逆时针旋转
-
-            // 计算文本的宽度和高度
-            Rect textBounds = new Rect();
-            String watermark = watermarks[watermarkIndex];
-            paint.getTextBounds(watermark, 0, watermark.length(), textBounds);
-            int textWidth = textBounds.width();
-            int textHeight = textBounds.height();
-
-            // 以适当的间隔绘制水印
-            for (float y = 0; y < height; y += textHeight * 4) {
-                for (float x = 0; x < width; x += (float) (textWidth * 1.1)) {
-                    // 保存当前状态
-                    canvas.save();
-                    // 移动到绘制点
-                    canvas.translate(x, y);
-                    // 旋转画布
-                    canvas.rotate(angle);
-                    // 绘制水印
-                    canvas.drawText(watermark, 0, textHeight, paint);
-                    // 恢复画布状态
-                    canvas.restore();
-                }
-            }
-        }
-    }
 }
