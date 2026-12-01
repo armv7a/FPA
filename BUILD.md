@@ -82,10 +82,7 @@ fpa.signing.password=your-password
 - 别名：`androiddebugkey`
 - 密码：`android`
 
-此调试签名仅用于本地测试与调试，请勿用于正式发布。使用调试签名打包时：
-
-- FPA 管理器启动后会弹出「调试版本」提示；
-- 被处理的目标 App 启动后会 Toast 提示「此App由调试版FPA生成,仅供测试使用」。
+此调试签名仅用于本地测试与调试，请勿用于正式发布。
 
 默认输出：
 
@@ -140,7 +137,3 @@ Windows 下删除 `release` 目录即可。
 ### 找不到 Android SDK
 
 请设置 `ANDROID_HOME`，或创建 `local.properties` 并填写 `sdk.dir`。
-
-### 签名后应用提示「调试版本」
-
-说明本次打包没有提供自定义签名，使用了内置调试签名。提供完整的 `-PfpaKeystore`、`-PfpaKeyAlias`、`-PfpaKeyPassword` 后重新打包即可。

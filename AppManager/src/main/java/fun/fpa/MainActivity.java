@@ -48,7 +48,6 @@ import fun.fpa.scope.ModuleScopeDialog;
 import fun.fpa.scope.DaemonServiceController;
 import fun.fpa.utils.DataUtils;
 import fun.fpa.utils.FileUtils;
-import fun.fpa.utils.SigningUtils;
 import fun.fpa.utils.SystemFileSelector;
 import fun.fpa.utils.UserUtils;
 import fun.fpa.utils.async.Async;
@@ -192,29 +191,6 @@ public class MainActivity extends AppCompatActivity {
             createBindShizukuService();
         }
 
-        showDebugBuildNotice();
-    }
-
-    /**
-     * 当当前 APK 由内置调试签名签发时，提示这是调试版本。
-     */
-    private void showDebugBuildNotice() {
-        if (!BuildConfig.FPA_DEBUG_SIGNING) {
-            return;
-        }
-        String expected = BuildConfig.FPA_DEBUG_CERT_SHA256;
-        if (TextUtils.isEmpty(expected)) {
-            return;
-        }
-        String actual = SigningUtils.getSelfCertSha256(this);
-        if (!expected.equalsIgnoreCase(actual)) {
-            return;
-        }
-        new MaterialAlertDialogBuilder(this)
-                .setTitle("调试版本")
-                .setMessage("当前 FPA 使用内置调试签名，仅供测试使用，请勿用于正式发布。")
-                .setPositiveButton("我知道了", null)
-                .show();
     }
 
     /**

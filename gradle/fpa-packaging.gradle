@@ -194,8 +194,6 @@ ext.computeFpaCertSha256 = { File keystoreFile, String alias, String password ->
     return ''
 }
 
-ext.fpaDebugCertSha256 = computeFpaCertSha256(fpaDebugKeystoreFile, fpaDebugKeyAlias, fpaDebugKeystorePassword)
-
 ext.getFpaEffectiveSigningConfig = {
     def configured = getFpaSigningConfig()
     boolean anyConfigured = configured.keystore != null || configured.alias || configured.password
@@ -215,8 +213,6 @@ ext.getFpaEffectiveSigningConfig = {
     }
     return configured + [debug: false]
 }
-
-ext.fpaDebugSigning = getFpaEffectiveSigningConfig().debug
 
 ext.fpaSigningCertSha256 = {
     def signing = getFpaEffectiveSigningConfig()

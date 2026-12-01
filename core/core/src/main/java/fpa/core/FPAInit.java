@@ -104,7 +104,6 @@ public class FPAInit {
             loadNativeBypass();
             refreshScopeModulePaths();
 
-            showDebugBuildToast();
             initModules();
         }catch (Throwable e){
             FPAHook.log0(TAG,"create app failed " + Log.getStackTraceString(e));
@@ -464,17 +463,6 @@ public class FPAInit {
         } catch (Throwable throwable) {
             FPAHook.log0(TAG, "refresh scope module paths failed " + Log.getStackTraceString(throwable));
         }
-    }
-
-    /**
-     * 调试签名构建时，在目标应用启动后提示仅供测试使用。
-     */
-    private static void showDebugBuildToast() {
-        if (!BuildConfig.FPA_DEBUG_SIGNING || AppEnv.appContext == null || !AppEnv.isInMainProc()) {
-            return;
-        }
-        new Handler(Looper.getMainLooper()).postDelayed(() ->
-                Toast.makeText(AppEnv.appContext, "此App由调试版FPA生成,仅供测试使用", Toast.LENGTH_LONG).show(), 1200L);
     }
 
     /**
