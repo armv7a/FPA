@@ -182,19 +182,6 @@ public class MainActivity extends AppCompatActivity {
         });
         updateUserManageButtonVisibility();
 
-        TextView tv_link_telegram = binding.linkTg;
-
-        tv_link_telegram.setOnClickListener(v -> {
-            try {
-                Uri u = Uri.parse("tg://resolve?domain=QToolCI");
-                Intent in = new Intent(Intent.ACTION_VIEW, u);
-                startActivity(in);
-            }catch (Exception e){
-                Uri u = Uri.parse("https://t.me/QToolCI");
-                Intent in = new Intent(Intent.ACTION_VIEW, u);
-                startActivity(in);
-            }
-        });
         onAppListChanged = this::reloadPatchedAppList;
         reloadPatchedAppList();
         if (Environment.isExternalStorageManager()) {

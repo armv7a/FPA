@@ -11,7 +11,6 @@
     <string name="user_service_nonce_unknown">未能连接 UserService，请确认 Shizuku 已授权后重试绑定。</string>
     <string name="user_service_restart">重启 UserService</string>
     <string name="user_service_restart_failed">重启 UserService 失败</string>
-    <string name="join_official_channel">加入官方频道</string>
     <string name="donate_support">赞助支持</string>
     <string name="add_app_content_desc">添加应用</string>
     <string name="signature_manage_content_desc">签名管理</string>

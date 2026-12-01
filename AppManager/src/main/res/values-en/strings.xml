@@ -11,7 +11,6 @@
     <string name="user_service_nonce_unknown">UserService is not connected. Grant Shizuku and ensure the service is bound.</string>
     <string name="user_service_restart">Restart UserService</string>
     <string name="user_service_restart_failed">Failed to restart UserService</string>
-    <string name="join_official_channel">Join official channel</string>
     <string name="donate_support">Donate</string>
     <string name="add_app_content_desc">Add app</string>
     <string name="signature_manage_content_desc">Signature management</string>
