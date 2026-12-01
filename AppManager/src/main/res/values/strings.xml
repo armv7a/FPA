@@ -185,5 +185,4 @@
     <string name="picker_show_system">显示系统应用</string>
     <string name="picker_empty">当前筛选下没有应用</string>
     <string name="picker_title">已安装应用</string>
-    <string name="user_manage_connecting">正在连接用户服务，请稍后再试</string>
 </resources>
