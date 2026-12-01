@@ -16,7 +16,6 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-    <uses-permission android:name="android.permission.INTERNET"/>
 
     <application
         android:allowBackup="true"
@@ -38,8 +37,6 @@
             </intent-filter>
         </activity>
         <activity android:name=".user.UserManagementActivity" />
-        <activity android:name=".repo.RepoAct"/>
-        <activity android:name=".repo.RepoItemAct"/>
         <activity android:name=".patcher.AppPatchConfigActivity" />
         <activity android:name=".log.LogViewerActivity" />
 

@@ -94,13 +94,6 @@ dependencies {
 
     compileOnly project(":stub:android_stub")
 
-    implementation 'com.squareup.okhttp3:okhttp:5.1.0'
-
     implementation 'org.lsposed.hiddenapibypass:hiddenapibypass:6.1'
 
-    implementation "io.noties.markwon:core:4.6.2"
-    implementation 'io.noties.markwon:html:4.6.2'          // HTML 支持
-    implementation 'io.noties.markwon:ext-tables:4.6.2'    // 表格支持
-    implementation 'io.noties.markwon:ext-strikethrough:4.6.2' // 删除线支持
-    implementation 'io.noties.markwon:ext-tasklist:4.6.2'  // 任务列表支持
 }

@@ -113,25 +113,13 @@
         android:id="@+id/btn_user_manage"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_above="@+id/btn_repo"
+        android:layout_above="@+id/btn_add_sign"
         android:layout_alignParentEnd="true"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="16dp"
         android:contentDescription="@string/user_manage_content_desc"
         android:src="@drawable/icon_user_manage"
         android:visibility="gone"
-        app:shapeAppearanceOverlay="@style/ShapeAppearance.FPA.Medium" />
-
-    <com.google.android.material.floatingactionbutton.FloatingActionButton
-        android:id="@+id/btn_repo"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_above="@+id/btn_add_sign"
-        android:layout_alignParentEnd="true"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="16dp"
-        android:contentDescription="@string/repo_content_desc"
-        android:src="@drawable/icon_down"
         app:shapeAppearanceOverlay="@style/ShapeAppearance.FPA.Medium" />
 
     <com.google.android.material.floatingactionbutton.FloatingActionButton

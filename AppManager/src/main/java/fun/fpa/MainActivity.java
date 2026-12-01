@@ -50,7 +50,6 @@ import fun.fpa.patcher.PatchConfig;
 import fun.fpa.patcher.Patcher_PrePatch;
 import fun.fpa.provider.IAppInfoProvider;
 import fun.fpa.scope.ModuleScopeProvider;
-import fun.fpa.repo.RepoAct;
 import fun.fpa.scope.ModuleScopeDialog;
 import fun.fpa.scope.DaemonServiceController;
 import fun.fpa.utils.DataUtils;
@@ -215,10 +214,6 @@ public class MainActivity extends AppCompatActivity {
         RelativeLayout root = binding.main;
         WatermarkView mark = new WatermarkView(this);
         root.addView(mark,1,  new RelativeLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
-
-        binding.btnRepo.setOnClickListener(v -> {
-            startActivity(new Intent(this, RepoAct.class));
-        });
 
         showDebugBuildNotice();
     }

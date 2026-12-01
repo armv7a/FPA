@@ -244,7 +244,7 @@ public class AppPatchDialog {
         if (ShizukuHelper.hasPermission() && FPAApp.service != null){
             Async.runLoading(context, operator -> {
                 try {
-                    operator.setText(context.getString(R.string.repo_installing));
+                    operator.setText(context.getString(R.string.patch_installing));
                     if (config.splitApkPaths != null && !config.splitApkPaths.isEmpty()){
                         ArrayList<String> paths = new ArrayList<>();
                         paths.add(config.targetApkPath);

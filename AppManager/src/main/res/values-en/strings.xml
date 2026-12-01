@@ -13,56 +13,13 @@
     <string name="user_service_restart_failed">Failed to restart UserService</string>
     <string name="join_official_channel">Join official channel</string>
     <string name="donate_support">Donate</string>
-    <string name="repo_content_desc">Repository</string>
     <string name="add_app_content_desc">Add app</string>
     <string name="signature_manage_content_desc">Signature management</string>
     <string name="user_manage_content_desc">User management</string>
     <string name="search_apps_hint">Search apps</string>
-    <string name="repo_title">Module Repository</string>
-    <string name="repo_subtitle">Browse, filter, and install available modules</string>
-    <string name="repo_sort_default">Default sort</string>
-    <string name="repo_sort_update_time">Updated time</string>
-    <string name="repo_search_hint">Search modules, authors, or descriptions</string>
-    <string name="repo_filter_scope">Filter by target app</string>
-    <string name="repo_more_actions">More actions</string>
-    <string name="repo_hide_actions">Hide actions</string>
-    <string name="repo_filter_scope_title">Filter by target app</string>
-    <string name="repo_filter_clear">Clear filter</string>
-    <string name="repo_filter_scope_selected">Filter: %1$s</string>
-    <string name="repo_loading_repo">Loading mirror repository…</string>
-    <string name="repo_loading">Loading…</string>
-    <string name="repo_loading_versions">Loading versions…</string>
-    <string name="repo_downloading">Downloading…</string>
-    <string name="repo_preparing_install">Preparing installation…</string>
-    <string name="repo_installing">Installing…</string>
-    <string name="repo_install_complete">Installation complete</string>
-    <string name="repo_open_failed">Failed to open</string>
-    <string name="repo_file_action_title">Choose action</string>
-    <string name="repo_file_action_install">Download and install</string>
-    <string name="repo_file_action_browser">Download in browser</string>
-    <string name="repo_module_title_format">%1$s (%2$s)</string>
-    <string name="repo_module_api_suffix_format"> (API %1$s)</string>
-    <string name="repo_detail_version_title_format">%1$s (%2$s)</string>
-    <string name="repo_item_latest_info_format">Latest: %1$s  Updated: %2$s</string>
-    <string name="repo_detail_update_time">Updated: %1$s</string>
-    <string name="repo_file_item_format">[File] %1$s</string>
-    <string name="repo_app_name_with_label_format">%1$s (%2$s)</string>
-    <string name="repo_version_name_code_format">%1$s (%2$s)</string>
-    <string name="repo_applicable_apps_title">Applicable apps</string>
-    <string name="repo_dialog_close">Close</string>
-    <string name="repo_uninstalled_pkg_format">(Not installed) %1$s</string>
-    <string name="repo_fpa_load_warning">This module may not work when loaded with FPA</string>
     <string name="placeholder_app_name">Demo App</string>
     <string name="placeholder_app_version">9.9.9 (12556)</string>
     <string name="placeholder_pkg_name">app.example.demo</string>
-    <string name="repo_item_title_placeholder">FunBox (have.fun) [Update available]</string>
-    <string name="repo_item_use_tip_placeholder">This module is available for 8 apps on your device</string>
-    <string name="repo_item_desc_placeholder">This is a sample description</string>
-    <string name="repo_item_info_placeholder">Latest: 8899  Updated: 2024–06–01 12:00</string>
-    <string name="repo_detail_title">Module details</string>
-    <string name="repo_detail_title_format">Module (%1$s)</string>
-    <string name="repo_info_tab">Info</string>
-    <string name="repo_download_tab">Downloads</string>
     <string name="scope_title_placeholder">Scope for QQ</string>
     <string name="module_api_placeholder">1.0 · Api93, 100, 101</string>
     <string name="module_api_format">Api%1$s</string>
@@ -190,6 +147,7 @@
     <string name="patch_invalid_version_code">Please enter a valid version code</string>
     <string name="patch_split_install_complete">Split APK installation complete</string>
     <string name="patch_apk_install_complete">APK installation complete</string>
+    <string name="patch_installing">Installing…</string>
     <string name="patch_uninstalling">Uninstalling…</string>
     <string name="patch_uninstalled">Uninstalled</string>
     <string name="signature_select_file_title">Choose your signature file</string>
@@ -205,20 +163,8 @@
     <string name="main_app_version_format">%1$s (%2$s)</string>
     <string name="app_tip">Notes\n1. If the patched app uses a different signature, uninstall the original app before installing it\n2. If the app verifies its signature, the patched app may fail to start or behave abnormally; handle the bypass yourself when patching\n3. After injecting the file provider, use MT Manager to manage files and install MT Manager yourself if needed\n4. FPA needs the manage all files permission to sync scopes into the target app\'s Android/media directory</string>
 
-    <plurals name="repo_available_module_count">
-        <item quantity="one">%d available module</item>
-        <item quantity="other">%d available modules</item>
-    </plurals>
 
-    <plurals name="repo_available_app_count">
-        <item quantity="one">This module is available for %d app on your device</item>
-        <item quantity="other">This module is available for %d apps on your device</item>
-    </plurals>
 
-    <string-array name="repo_file_actions">
-        <item>@string/repo_file_action_install</item>
-        <item>@string/repo_file_action_browser</item>
-    </string-array>
 
     <string-array name="main_add_app_actions">
         <item>Choose an installed app</item>
