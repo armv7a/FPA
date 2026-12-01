@@ -8,7 +8,6 @@
 /wrapper/*/build/
 /build-logic/*/build/
 /build-logic/raung-plugin/bin/
-/build_tool/build/
 /lib/*/build/
 !gradle/wrapper/gradle-wrapper.jar
 
@@ -48,7 +47,6 @@ keystore.properties
 /d8.jar
 /apksigner.jar
 /zipalign.exe
-/BuildHelper.jar
 
 # OS / editor
 .DS_Store
