@@ -148,7 +148,7 @@
     <string name="patch_installing">Installing…</string>
     <string name="patch_uninstalling">Uninstalling…</string>
     <string name="patch_uninstalled">Uninstalled</string>
-    <string name="signature_public_test">Public TEST key (target APK only)</string>
+    <string name="signature_public_test">FPA</string>
     <string name="signature_size_limit">Signing file exceeds 16 MiB</string>
     <string name="signature_open_failed">Could not open the signing file</string>
     <string name="signature_select_file_title">Choose your signature file</string>
