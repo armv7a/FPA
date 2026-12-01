@@ -8,7 +8,6 @@ import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.EditText;
 import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
@@ -17,6 +16,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import fun.fpa.R;
 import fun.fpa.databinding.ApplistItemBinding;
@@ -42,7 +42,7 @@ public class AppSelectDialog {
 
     private Context mContext;
     private List<IAppInfoProvider.AppInfo> appList = new ArrayList<>();
-    private List<IAppInfoProvider.AppInfo> clone_appList = new ArrayList<>();
+    private List<IAppInfoProvider.AppInfo> visibleApps = new ArrayList<>();
     private IAppInfoProvider provider;
     /**
      * 初始化AppSelectDialog实例。
@@ -56,7 +56,6 @@ public class AppSelectDialog {
      */
     private void show(){
         appList = provider.queryAllAppInfo();
-        clone_appList = new ArrayList<>(appList);
         Dialog full_screen_dialog = new Dialog(mContext, R.style.Theme_FPA_Dialog_FullScreen);
 
         ApplistRootBinding rootBinding = ApplistRootBinding.inflate(LayoutInflater.from(mContext), new FrameLayout(mContext), false);
@@ -79,7 +78,7 @@ public class AppSelectDialog {
              */
             @Override
             public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
-                IAppInfoProvider.AppInfo appInfo = clone_appList.get(position);
+                IAppInfoProvider.AppInfo appInfo = visibleApps.get(position);
                 ApplistItemBinding item = ApplistItemBinding.bind(holder.itemView);
 
                 item.appitemName.setText(appInfo.name);
@@ -99,13 +98,25 @@ public class AppSelectDialog {
              */
             @Override
             public int getItemCount() {
-                return clone_appList.size();
+                return visibleApps.size();
             }
         };
 
         rootBinding.applistRootList.setLayoutManager(new LinearLayoutManager(mContext));
         rootBinding.applistRootList.setAdapter(adapter);
 
+        Runnable applyFilters = () -> {
+            String query = rootBinding.applistRootSearchEdit.getText().toString().trim().toLowerCase(Locale.ROOT);
+            boolean includeSystem = rootBinding.showSystemApps.isChecked();
+            visibleApps.clear();
+            for (var app : appList) {
+                if (matches(app.isSystemApp, app.name, app.packageName, includeSystem, query)) visibleApps.add(app);
+            }
+            adapter.notifyDataSetChanged();
+            rootBinding.emptyResults.setVisibility(visibleApps.isEmpty() ? View.VISIBLE : View.GONE);
+        };
+        rootBinding.showSystemApps.setOnCheckedChangeListener((button, checked) -> applyFilters.run());
+        applyFilters.run();
         rootBinding.applistRootSearchEdit.addTextChangedListener(new TextWatcher() {
             /**
              * 处理beforeTextChanged相关逻辑。
@@ -128,15 +139,7 @@ public class AppSelectDialog {
              */
             @Override
             public void afterTextChanged(Editable s) {
-                String text = s.toString().toLowerCase();
-
-                clone_appList = new ArrayList<>();
-                for (IAppInfoProvider.AppInfo appInfo : appList) {
-                    if (appInfo.name.toLowerCase().contains(text) || appInfo.packageName.toLowerCase().contains(text)) {
-                        clone_appList.add(appInfo);
-                    }
-                }
-                adapter.notifyDataSetChanged();
+                applyFilters.run();
             }
         });
 
@@ -145,4 +148,9 @@ public class AppSelectDialog {
     }
 
 
+    static boolean matches(boolean system, String label, String pkg, boolean includeSystem, String query) {
+        return (!system || includeSystem) && (query.isEmpty()
+                || (label != null && label.toLowerCase(Locale.ROOT).contains(query))
+                || (pkg != null && pkg.toLowerCase(Locale.ROOT).contains(query)));
+    }
 }

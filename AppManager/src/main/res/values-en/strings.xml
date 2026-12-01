@@ -182,6 +182,8 @@
         <item>Choose APK</item>
         <item>Disable bundled APK</item>
     </string-array>
+    <string name="picker_show_system">Show system apps</string>
+    <string name="picker_empty">No apps match the current filters</string>
 </resources>
 
 
