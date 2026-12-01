@@ -75,10 +75,7 @@ public class MainActivity extends AppCompatActivity {
                 DaemonServiceController.cacheRemoteService(FPAApp.service);
                 try {
                     FPAApp.service.refreshXposedServices();
-                    runOnUiThread(() -> {
-                        updateShizukuStatus(true);
-                        updateUserManageButtonVisibility();
-                    });
+                    runOnUiThread(() -> updateShizukuStatus(true));
                 } catch (Exception e) {
                     Log.e("FPA_SCOPE", "Shizuku service err: ", e);
                 }
@@ -93,10 +90,7 @@ public class MainActivity extends AppCompatActivity {
             FPAApp.service = null;
             DaemonServiceController.cacheRemoteService(null);
             DaemonServiceController.connectDaemonInBackground();
-            runOnUiThread(() -> {
-                updateShizukuStatus(false);
-                updateUserManageButtonVisibility();
-            });
+            runOnUiThread(() -> updateShizukuStatus(false));
         }
     };
     static Runnable onAppListChanged = null;
@@ -170,10 +164,8 @@ public class MainActivity extends AppCompatActivity {
             SignatureEditDialog.createDialog(this);
         });
 
-        binding.btnUserManage.setOnClickListener(v -> {
-            startActivity(new Intent(this, UserManagementActivity.class));
-        });
-        updateUserManageButtonVisibility();
+        binding.btnUserManage.setVisibility(UserUtils.getSelfUserId() == 0 ? View.VISIBLE : View.GONE);
+        binding.btnUserManage.setOnClickListener(v -> openUserManagement());
 
         onAppListChanged = this::reloadPatchedAppList;
         reloadPatchedAppList();
@@ -194,12 +186,12 @@ public class MainActivity extends AppCompatActivity {
     }
 
     /**
-     * 页面回到前台时刷新用户管理按钮和作用域同步状态。
+     * 页面回到前台时刷新作用域同步状态。
      */
     @Override
     protected void onResume() {
         super.onResume();
-        updateUserManageButtonVisibility();
+
         if (Environment.isExternalStorageManager()) {
             syncPatchedAppScopes();
         }
@@ -287,7 +279,7 @@ public class MainActivity extends AppCompatActivity {
         FPAApp.service = null;
         DaemonServiceController.cacheRemoteService(null);
         updateShizukuStatus(false);
-        updateUserManageButtonVisibility();
+
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             try {
                 Shizuku.bindUserService(args, shizukuServiceConnection);
@@ -350,19 +342,17 @@ public class MainActivity extends AppCompatActivity {
         tv_shizuku_status.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
     }
 
-    /**
-     * 根据当前用户、授权状态和服务连接情况决定是否显示用户管理入口。
-     */
-    private void updateUserManageButtonVisibility() {
-        View btnUserManage = binding.btnUserManage;
-        if (btnUserManage == null) {
+    private void openUserManagement() {
+        if (UserUtils.getSelfUserId() != 0 || !ShizukuHelper.isEnabled() || !ShizukuHelper.hasPermission()) {
+            Toast.makeText(this, R.string.user_manage_unavailable, Toast.LENGTH_SHORT).show();
             return;
         }
-        boolean visible = UserUtils.getSelfUserId() == 0
-                && ShizukuHelper.isEnabled()
-                && ShizukuHelper.hasPermission()
-                && DaemonServiceController.getCachedRemoteService() != null;
-        btnUserManage.setVisibility(visible ? View.VISIBLE : View.GONE);
+        if (DaemonServiceController.getCachedRemoteService() == null) {
+            Toast.makeText(this, R.string.user_manage_connecting, Toast.LENGTH_SHORT).show();
+            createBindShizukuService();
+            return;
+        }
+        startActivity(new Intent(this, UserManagementActivity.class));
     }
 
     /**
