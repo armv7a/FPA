@@ -12,7 +12,7 @@
 - Android SDK
   - `compileSdkVersion`：36（AppManager）、34（core、hook、stub、wrapper）
   - `minSdkVersion`：30（AppManager）、29（core、loader）
-  - NDK：`26.2.11394342`（core）、`29.0.14206865`（lsplant）
+  - NDK：`26.2.11394342`（core）、`30.0.16248370`（lsplant）
   - CMake：`3.22.1`（AppManager、core）、`3.30.0`（lsplant）
 - 可访问 Maven Central、Google Maven 与 JitPack 的网络环境
 

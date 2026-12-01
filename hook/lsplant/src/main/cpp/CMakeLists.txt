@@ -13,6 +13,10 @@ set(upstream_jni "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../third_party/lsplant
 if (NOT DEFINED DEBUG_SYMBOLS_PATH)
     set(DEBUG_SYMBOLS_PATH "${CMAKE_BINARY_DIR}/symbols")
 endif()
+# Older Prefab generators create cxx::cxx but do not register its std module providers.
+find_package(cxx REQUIRED CONFIG)
+get_target_property(cxx_headers cxx::cxx INTERFACE_INCLUDE_DIRECTORIES)
+include("${cxx_headers}/prefab/cmake-config.cmake")
 add_subdirectory("${upstream_jni}" upstream-lsplant)
 
 foreach(target lsplant lsplant_static)
