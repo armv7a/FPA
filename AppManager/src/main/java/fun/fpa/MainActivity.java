@@ -39,7 +39,9 @@ import java.util.List;
 import fun.fpa.log.LogViewerActivity;
 import fun.fpa.helper.AppHelper;
 import fun.fpa.helper.ShizukuHelper;
-import fun.fpa.patcher.AppSelectDialog;
+import fun.fpa.patcher.InstalledAppsActivity;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import fun.fpa.patcher.PatchConfig;
 import fun.fpa.patcher.Patcher_PrePatch;
 import fun.fpa.provider.IAppInfoProvider;
@@ -60,6 +62,14 @@ import rikka.shizuku.Shizuku;
  * 应用主页面，负责展示已处理应用、Shizuku 状态以及常用入口操作。
  */
 public class MainActivity extends AppCompatActivity {
+    private final ActivityResultLauncher<Intent> pickInstalled = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(), result -> {
+                Intent data = result.getData();
+                if (result.getResultCode() != RESULT_OK || data == null) return;
+                String path = data.getStringExtra(InstalledAppsActivity.APK_PATH);
+                if (path != null) Patcher_PrePatch.doProcess(this, path,
+                        data.getStringArrayListExtra(InstalledAppsActivity.SPLIT_PATHS), false);
+            });
     private ActivityMainBinding binding;
     LinearLayout app_list;
     TextView tv_shizuku_status;
@@ -141,7 +151,7 @@ public class MainActivity extends AppCompatActivity {
                     .setTitle(R.string.main_choose_app_title)
                     .setItems(R.array.main_add_app_actions, (dialog, which) -> {
                         if (which == 0) {
-                            AppSelectDialog.createAppSelectDialog(this);
+                            pickInstalled.launch(new Intent(this, InstalledAppsActivity.class));
                         }else if (which == 1) {
                             SystemFileSelector.selectFiles(getString(R.string.main_select_apk_file_title), "*/*", file -> {
                                 try {
@@ -167,7 +177,7 @@ public class MainActivity extends AppCompatActivity {
         });
 
         binding.btnAddSign.setOnClickListener(v -> {
-            SignatureEditDialog.createDialog(this);
+            startActivity(new Intent(this, SignatureManagerActivity.class));
         });
 
         binding.btnUserManage.setOnClickListener(v -> {

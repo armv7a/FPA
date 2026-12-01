@@ -1,14 +1,13 @@
 package fun.fpa.patcher;
 
 import android.annotation.SuppressLint;
-import android.app.Dialog;
-import android.content.Context;
+import android.os.Bundle;
+import androidx.appcompat.app.AppCompatActivity;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
+import android.content.Intent;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -23,43 +22,19 @@ import fun.fpa.databinding.PickerAppRowBinding;
 import fun.fpa.databinding.ApplistRootBinding;
 import fun.fpa.provider.IAppInfoProvider;
 
-/**
- * AppSelectDialog 对话框，负责相关配置或提示交互。
- */
+
 @SuppressLint("ResourceType")
-public class AppSelectDialog {
+public class InstalledAppsActivity extends AppCompatActivity {
+    public static final String APK_PATH = "apk_path";
+    public static final String SPLIT_PATHS = "split_paths";
+    private final List<IAppInfoProvider.AppInfo> visibleApps = new ArrayList<>();
 
-
-    /**
-     * 创建AppSelectDialog相关内容。
-     */
-    public static void createAppSelectDialog(Context context){
-        var mDialog = new AppSelectDialog();
-        mDialog.mContext = context;
-        mDialog.provider = IAppInfoProvider.checkAndGetProvider(context);
-        mDialog.show();
-    }
-
-    private Context mContext;
-    private List<IAppInfoProvider.AppInfo> appList = new ArrayList<>();
-    private List<IAppInfoProvider.AppInfo> visibleApps = new ArrayList<>();
-    private IAppInfoProvider provider;
-    /**
-     * 初始化AppSelectDialog实例。
-     */
-    private AppSelectDialog(){
-
-    }
-
-    /**
-     * 处理show相关逻辑。
-     */
-    private void show(){
-        appList = provider.queryAllAppInfo();
-        Dialog full_screen_dialog = new Dialog(mContext, R.style.Theme_FPA_Dialog_FullScreen);
-
-        ApplistRootBinding rootBinding = ApplistRootBinding.inflate(LayoutInflater.from(mContext), new FrameLayout(mContext), false);
-        rootBinding.pickerBack.setOnClickListener(v -> full_screen_dialog.dismiss());
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        var provider = IAppInfoProvider.checkAndGetProvider(this);
+        var appList = provider.queryAllAppInfo();
+        ApplistRootBinding rootBinding = ApplistRootBinding.inflate(getLayoutInflater());
+        rootBinding.pickerBack.setOnClickListener(v -> finish());
 
         var adapter = new RecyclerView.Adapter<>() {
             /**
@@ -68,7 +43,7 @@ public class AppSelectDialog {
             @NonNull
             @Override
             public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-                PickerAppRowBinding itemBinding = PickerAppRowBinding.inflate(LayoutInflater.from(mContext), parent, false);
+                PickerAppRowBinding itemBinding = PickerAppRowBinding.inflate(getLayoutInflater(), parent, false);
                 return new RecyclerView.ViewHolder(itemBinding.getRoot()) {
                 };
             }
@@ -82,14 +57,16 @@ public class AppSelectDialog {
                 PickerAppRowBinding item = PickerAppRowBinding.bind(holder.itemView);
 
                 item.appitemName.setText(appInfo.name);
-                item.appitemVersion.setText(mContext.getString(R.string.main_app_version_format, appInfo.versionName, String.valueOf(appInfo.versionCode)));
+                item.appitemVersion.setText(getString(R.string.main_app_version_format, appInfo.versionName, String.valueOf(appInfo.versionCode)));
                 item.appitemPkgname.setText(appInfo.packageName);
 
                 item.appitemIcon.setImageDrawable(provider.getAppIconByPackageName(appInfo.packageName));
 
                 holder.itemView.setOnClickListener(v-> {
-                    full_screen_dialog.dismiss();
-                    Patcher_PrePatch.doProcess(mContext, appInfo.apkPath, appInfo.splitPath, false);
+                    Intent result = new Intent().putExtra(APK_PATH, appInfo.apkPath);
+                    if (appInfo.splitPath != null) result.putStringArrayListExtra(SPLIT_PATHS, new ArrayList<>(appInfo.splitPath));
+                    setResult(RESULT_OK, result);
+                    finish();
                 });
             }
 
@@ -102,7 +79,7 @@ public class AppSelectDialog {
             }
         };
 
-        rootBinding.applistRootList.setLayoutManager(new LinearLayoutManager(mContext));
+        rootBinding.applistRootList.setLayoutManager(new LinearLayoutManager(this));
         rootBinding.applistRootList.setAdapter(adapter);
 
         Runnable applyFilters = () -> {
@@ -114,7 +91,7 @@ public class AppSelectDialog {
             }
             adapter.notifyDataSetChanged();
             int count = visibleApps.size();
-            rootBinding.pickerCount.setText(mContext.getResources().getQuantityString(R.plurals.picker_result_count, count, count));
+            rootBinding.pickerCount.setText(getResources().getQuantityString(R.plurals.picker_result_count, count, count));
             rootBinding.emptyResults.setVisibility(visibleApps.isEmpty() ? View.VISIBLE : View.GONE);
         };
         rootBinding.showSystemApps.setOnCheckedChangeListener((button, checked) -> applyFilters.run());
@@ -145,8 +122,7 @@ public class AppSelectDialog {
             }
         });
 
-        full_screen_dialog.setContentView(rootBinding.getRoot());
-        full_screen_dialog.show();
+        setContentView(rootBinding.getRoot());
     }
 
 

@@ -3,6 +3,7 @@ package fun.fpa.patcher;
 import android.annotation.SuppressLint;
 import android.app.AlertDialog;
 import android.app.Dialog;
+import fun.fpa.ui.FullScreenDialog;
 import android.content.Context;
 import android.os.Environment;
 import android.os.Handler;
@@ -63,7 +64,7 @@ public class AppPatchDialog {
      * 启动Patch相关流程。
      */
     public static void startPatch(Context context, PatchConfig config, PatchDialogResultCallback callback){
-        Dialog mDialog = new Dialog(context, R.style.Theme_FPA_Dialog_FullScreen);
+        Dialog mDialog = new FullScreenDialog(context, R.style.Theme_FPA_Dialog_FullScreen);
         mDialog.setCancelable(false);
 
         PatchDialogRootBinding patchBinding = PatchDialogRootBinding.inflate(LayoutInflater.from(context), new FrameLayout(context), false);

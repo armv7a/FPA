@@ -2,6 +2,7 @@ package fun.fpa.scope;
 
 import android.annotation.SuppressLint;
 import android.app.Dialog;
+import fun.fpa.ui.FullScreenDialog;
 
 import fun.fpa.ui.DialogInsets;
 import android.app.ProgressDialog;
@@ -58,7 +59,7 @@ public class ModuleScopeDialog {
      * 处理show相关逻辑。
      */
     private void show(){
-        Dialog mDialog = new Dialog(mContext, R.style.Theme_FPA_Dialog_FullScreen);
+        Dialog mDialog = new FullScreenDialog(mContext, R.style.Theme_FPA_Dialog_FullScreen);
         ModuleScopeRootBinding scopeBinding = ModuleScopeRootBinding.inflate(LayoutInflater.from(mContext), new FrameLayout(mContext), false);
         ViewGroup root = (ViewGroup) scopeBinding.getRoot();
         DialogInsets.apply(root);

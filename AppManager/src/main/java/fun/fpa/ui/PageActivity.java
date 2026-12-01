@@ -16,8 +16,7 @@ public abstract class PageActivity extends AppCompatActivity {
         if (Build.VERSION.SDK_INT >= 34) {
             overrideActivityTransition(Activity.OVERRIDE_TRANSITION_OPEN,
                     R.anim.fpa_page_enter, R.anim.fpa_page_cover);
-            overrideActivityTransition(Activity.OVERRIDE_TRANSITION_CLOSE,
-                    R.anim.fpa_page_reveal, R.anim.fpa_page_exit);
+            // Leave close transitions to the system so it can preview the previous activity.
         }
     }
 

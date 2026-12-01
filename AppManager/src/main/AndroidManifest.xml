@@ -18,6 +18,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
 
     <application
+        android:enableOnBackInvokedCallback="true"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -36,6 +37,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".SignatureManagerActivity" android:exported="false" />
+        <activity android:name=".patcher.InstalledAppsActivity" android:exported="false" />
         <activity android:name=".user.UserManagementActivity" android:theme="@style/Theme.FPA.Page" />
         <activity android:name=".patcher.AppPatchConfigActivity" android:theme="@style/Theme.FPA.Page" />
         <activity android:name=".log.LogViewerActivity" android:theme="@style/Theme.FPA.Page" />

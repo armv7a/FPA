@@ -1,15 +1,14 @@
 package fun.fpa;
 
 import android.annotation.SuppressLint;
-import android.app.Dialog;
+import android.os.Bundle;
+import androidx.appcompat.app.AppCompatActivity;
 
 import fun.fpa.ui.DialogInsets;
-import android.content.Context;
 import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -31,36 +30,22 @@ import fun.fpa.utils.SystemFileSelector;
 import fun.fpa.databinding.SignatureEditBinding;
 import fun.fpa.databinding.SignaturePreEditBinding;
 
-/**
- * SignatureEditDialog 对话框，负责相关配置或提示交互。
- */
+
 @SuppressLint("ResourceType")
-public class SignatureEditDialog {
-    /**
-     * 创建Dialog相关内容。
-     */
-    public static void createDialog(Context context){
-        SignatureEditDialog dialog = new SignatureEditDialog();
-        dialog.mContext = context;
-        dialog.show();
-    }
-    private Context mContext;
+public class SignatureManagerActivity extends AppCompatActivity {
     private LinearLayout ll;
-    /**
-     * 处理show相关逻辑。
-     */
-    private void show(){
-        Dialog mDialog = new Dialog(mContext, R.style.Theme_FPA_Dialog_FullScreen);
-        SignatureEditBinding editBinding = SignatureEditBinding.inflate(LayoutInflater.from(mContext), new FrameLayout(mContext), false);
+
+    @Override protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        SignatureEditBinding editBinding = SignatureEditBinding.inflate(getLayoutInflater());
         ViewGroup root = (ViewGroup) editBinding.getRoot();
         DialogInsets.apply(root);
-        editBinding.btnAdd.setOnClickListener(v -> SystemFileSelector.selectFiles(mContext.getString(R.string.signature_select_file_title),"*/*", this::preAddSign));
+        editBinding.btnAdd.setOnClickListener(v -> SystemFileSelector.selectFiles(this.getString(R.string.signature_select_file_title),"*/*", this::preAddSign));
 
         ll = editBinding.signContent;
 
         updateList();
-        mDialog.setContentView(root);
-        mDialog.show();
+        setContentView(root);
     }
     /**
      * 更新List相关状态。
@@ -70,8 +55,8 @@ public class SignatureEditDialog {
         List<SignConfig> sigConfigs = SignatureProvider.getSignatures();
         for (SignConfig config : sigConfigs) {
             if (!TextUtils.isEmpty(config.p_custom_id)){
-                TextView sign_item = new TextView(mContext);
-                sign_item.setText(mContext.getString(R.string.signature_item_format, config.name, config.alias));
+                TextView sign_item = new TextView(this);
+                sign_item.setText(this.getString(R.string.signature_item_format, config.name, config.alias));
                 sign_item.setTextSize(18);
                 LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
                 lp.topMargin = 32;
@@ -92,8 +77,8 @@ public class SignatureEditDialog {
     }
 
     private void edit(SignConfig original, DocumentFile doc) {
-        SignaturePreEditBinding form = SignaturePreEditBinding.inflate(LayoutInflater.from(mContext));
-        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(mContext)
+        SignaturePreEditBinding form = SignaturePreEditBinding.inflate(LayoutInflater.from(this));
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.signature_edit_title)
                 .setView(form.getRoot())
                 .setNegativeButton(android.R.string.cancel, null)
@@ -126,13 +111,13 @@ public class SignatureEditDialog {
                     SignatureProvider.updateCustomSignature(config);
                 } else {
                     byte[] content;
-                    try (InputStream in = mContext.getContentResolver().openInputStream(doc.getUri())) {
-                        if (in == null) throw new IOException(mContext.getString(R.string.signature_open_failed));
+                    try (InputStream in = this.getContentResolver().openInputStream(doc.getUri())) {
+                        if (in == null) throw new IOException(this.getString(R.string.signature_open_failed));
                         ByteArrayOutputStream out = new ByteArrayOutputStream();
                         byte[] buf = new byte[8192];
                         for (int n; (n = in.read(buf)) != -1;) {
                             if (out.size() + n > 16 * 1024 * 1024) {
-                                throw new IOException(mContext.getString(R.string.signature_size_limit));
+                                throw new IOException(this.getString(R.string.signature_size_limit));
                             }
                             out.write(buf, 0, n);
                         }
@@ -142,7 +127,7 @@ public class SignatureEditDialog {
                 }
                 dialog.dismiss();
                 updateList();
-                Toast.makeText(mContext, R.string.signature_saved, Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, R.string.signature_saved, Toast.LENGTH_SHORT).show();
             } catch (Exception e) {
                 showError(e);
             }
@@ -151,7 +136,7 @@ public class SignatureEditDialog {
 
     private void showError(Exception e) {
         String reason = e.getLocalizedMessage();
-        Toast.makeText(mContext, mContext.getString(R.string.signature_save_failed_format,
+        Toast.makeText(this, this.getString(R.string.signature_save_failed_format,
                 TextUtils.isEmpty(reason) ? e.getClass().getSimpleName() : reason), Toast.LENGTH_LONG).show();
     }
 }
