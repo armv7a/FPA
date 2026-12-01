@@ -6,6 +6,7 @@ import android.os.IInterface;
 import android.os.RemoteException;
 
 public interface IProcessObserver extends IInterface {
+    void onProcessStarted(int pid, int processUid, int packageUid, String packageName, String processName) throws RemoteException;
     void onForegroundActivitiesChanged(int pid, int uid, boolean foregroundActivities) throws RemoteException;
     void onForegroundServicesChanged(int pid, int uid, int serviceTypes) throws RemoteException;
     void onProcessStateChanged(int pid, int uid, int procState) throws RemoteException;

@@ -1160,6 +1160,11 @@ final class ModuleXposedServiceSupport {
      * 监听模块进程前台化与状态变化，以便在重启后补发 Binder。
      */
     private final class ProcessObserver extends IProcessObserver.Stub {
+        @Override
+        public void onProcessStarted(int pid, int processUid, int packageUid, String packageName, String processName) {
+            // The existing foreground and UID callbacks handle delivery once the process is ready.
+        }
+
         /**
          * 检测到模块进程进入前台后尝试重新分发 Binder。
          */
