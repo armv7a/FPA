@@ -184,6 +184,7 @@
     </string-array>
     <string name="picker_show_system">Show system apps</string>
     <string name="picker_empty">No apps match the current filters</string>
+    <string name="picker_title">Installed apps</string>
 </resources>
 
 
