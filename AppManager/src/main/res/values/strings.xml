@@ -148,6 +148,9 @@
     <string name="patch_installing">安装中…</string>
     <string name="patch_uninstalling">卸载中…</string>
     <string name="patch_uninstalled">已卸载</string>
+    <string name="signature_public_test">公开测试签名（仅限目标 APK）</string>
+    <string name="signature_size_limit">签名文件超过 16 MiB</string>
+    <string name="signature_open_failed">读取签名文件失败</string>
     <string name="signature_select_file_title">选择你的签名文件</string>
     <string name="signature_item_format">NAME:%1$s, Alias:%2$s</string>
     <string name="signature_edit_title">设置签名信息</string>

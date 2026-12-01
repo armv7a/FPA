@@ -23,7 +23,7 @@
 
 ### 生成签名 APK
 
-仓库不附带任何签名密钥与本地配置，请自行准备 keystore：
+下列参数用于签名 FPA 管理器。正式发布请自行准备并保管 keystore：
 
 ```powershell
 .\gradlew.bat packageFpaRelease -PfpaKeystore=<path-to-keystore> -PfpaKeyAlias=<alias> -PfpaKeyPassword=<password>
@@ -31,7 +31,7 @@
 
 输出文件默认位于：`release/~FPAApp.Apk`
 
-应用内的默认签名已移除，请在应用内导入自己的 jks 后再使用重打包签名功能。
+重打包目标 APK 时，应用默认使用独立的**公开测试签名**，与管理器及框架证书无关。任何人都可以使用这把测试私钥；需要控制更新来源时，请在签名管理中导入自己的密钥并在补丁配置页选中它。详见 [目标 APK 签名](./BUILD.md#目标-apk-签名)。
 
 ### 可选属性
 

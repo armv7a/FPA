@@ -35,6 +35,7 @@ AppManager/release/
 *.keystore
 !gradle/fpa_debug.keystore
 *.p12
+!/AppManager/src/main/assets/target-signing/public-test.p12
 *.pfx
 *.pem
 *.key

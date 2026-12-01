@@ -1,29 +1,70 @@
 package fun.fpa.provider;
 
+import android.util.AtomicFile;
+import android.util.Log;
+
+import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.UUID;
 
-import fun.fpa.patcher.AppPatchHandler;
 import fun.fpa.FPAApp;
+import fun.fpa.R;
 import fun.fpa.patcher.SignConfig;
-import fun.fpa.utils.FileUtils;
+import fun.fpa.patcher.SigningKeys;
 
-/**
- * SignatureProvider 提供器，负责封装数据访问或能力分发逻辑。
- */
 public class SignatureProvider {
-    /**
-     * 获取Signatures相关信息。
-     */
+    private static File directory() {
+        return new File(FPAApp.appContext.getFilesDir(), "custom_jks");
+    }
+
+    private static AtomicFile configFile() {
+        return new AtomicFile(new File(directory(), "config.json"));
+    }
+
+    private static JSONObject readConfig() throws Exception {
+        AtomicFile file = configFile();
+        try {
+            return new JSONObject(new String(file.readFully(), StandardCharsets.UTF_8));
+        } catch (FileNotFoundException e) {
+            if (file.getBaseFile().exists()) throw e;
+            return new JSONObject();
+        } catch (JSONException e) {
+            // Parser diagnostics can contain the input, including stored credentials.
+            throw new IOException("Invalid custom signing configuration");
+        }
+    }
+
+    private static void save(JSONObject json) throws Exception {
+        AtomicFile file = configFile();
+        FileOutputStream out = file.startWrite();
+        try {
+            out.write(json.toString().getBytes(StandardCharsets.UTF_8));
+            file.finishWrite(out);
+        } catch (Exception e) {
+            file.failWrite(out);
+            throw e;
+        }
+    }
+
     public static List<SignConfig> getSignatures() {
         List<SignConfig> signatures = new ArrayList<>();
-
-        String localConfigPath = FPAApp.appContext.getFilesDir() + "/custom_jks/config.json";
+        SignConfig test = new SignConfig();
+        test.name = FPAApp.appContext.getString(R.string.signature_public_test);
+        test.path = "asset://target-signing/public-test.p12";
+        test.alias = "fpa-target-test";
+        test.key = test.aliasKey = "public-test";
+        signatures.add(test);
         try {
-            JSONObject json = new JSONObject(FileUtils.readString(localConfigPath));
+            JSONObject json = readConfig();
             Iterator<String> keys = json.keys();
             while (keys.hasNext()) {
                 String key = keys.next();
@@ -38,66 +79,49 @@ public class SignatureProvider {
                 signatures.add(config);
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.w("SignatureProvider", "Could not read custom signing configuration");
         }
-
         return signatures;
     }
-    /**
-     * 移除CustomSignature相关内容。
-     */
-    public static void removeCustomSignature(String p_custom_id) {
-        try {
-            String localConfigPath = FPAApp.appContext.getFilesDir() + "/custom_jks/config.json";
-            JSONObject json = new JSONObject(FileUtils.readString(localConfigPath));
-            json.remove(p_custom_id);
-            FileUtils.write(localConfigPath, json.toString());
-        }catch (Exception e){
 
+    public static void removeCustomSignature(String id) throws Exception {
+        JSONObject json = readConfig();
+        json.remove(id);
+        save(json);
+        // New entries use UUIDs; previous versions used String.valueOf(Math.random()).
+        if (id.matches("[a-f0-9-]{36}|0[.][0-9]+|[0-9][.][0-9]+E-[0-9]+")) {
+            new File(directory(), id).delete();
         }
-
     }
-    /**
-     * 更新CustomSignature相关状态。
-     */
+
+    private static JSONObject item(SignConfig config) throws Exception {
+        return new JSONObject().put("path", config.path).put("name", config.name)
+                .put("key", config.key).put("alias", config.alias).put("aliaskey", config.aliasKey);
+    }
+
     public static void updateCustomSignature(SignConfig config) throws Exception {
-        String localConfigPath = FPAApp.appContext.getFilesDir() + "/custom_jks/config.json";
-        JSONObject json = new JSONObject(FileUtils.readString(localConfigPath));
-        JSONObject item = json.getJSONObject(config.p_custom_id);
-        item.put("name", config.name);
-        item.put("key", config.key);
-        item.put("alias", config.alias);
-        item.put("aliaskey", config.aliasKey);
-        json.put(config.p_custom_id, item);
-        FileUtils.write(localConfigPath, json.toString());
+        SigningKeys.load(config);
+        JSONObject json = readConfig();
+        json.getJSONObject(config.p_custom_id);
+        save(json.put(config.p_custom_id, item(config)));
     }
 
-    /**
-     * 处理addNewCustomSignature相关逻辑。
-     */
-    public static void addNewCustomSignature(SignConfig config, byte[] jks) throws Exception {
-        String custom_p_id = String.valueOf(Math.random());
-        String localPath = FPAApp.appContext.getFilesDir() + "/custom_jks/" + custom_p_id;
-        FileUtils.write(localPath, jks);
-
-        config.path = localPath;
-
-        String localConfigPath = FPAApp.appContext.getFilesDir() + "/custom_jks/config.json";
-        JSONObject json;
+    public static void addNewCustomSignature(SignConfig config, byte[] content) throws Exception {
+        SigningKeys.load(content, config);
+        JSONObject json = readConfig();
+        File dir = directory();
+        if (!dir.isDirectory() && !dir.mkdirs()) throw new IOException("Cannot create keystore directory");
+        String id = UUID.randomUUID().toString();
+        File file = new File(dir, id);
+        config.path = file.getAbsolutePath();
         try {
-            json = new JSONObject(FileUtils.readString(localConfigPath));
-        }catch (Exception e){
-            json = new JSONObject();
+            try (FileOutputStream out = new FileOutputStream(file)) {
+                out.write(content);
+            }
+            save(json.put(id, item(config)));
+        } catch (Exception e) {
+            file.delete();
+            throw e;
         }
-
-        JSONObject new_item = new JSONObject();
-        new_item.put("path", config.path);
-        new_item.put("name", config.name);
-        new_item.put("key", config.key);
-        new_item.put("alias", config.alias);
-        new_item.put("aliaskey", config.aliasKey);
-        json.put(custom_p_id, new_item);
-
-        FileUtils.write(localConfigPath, json.toString());
     }
 }

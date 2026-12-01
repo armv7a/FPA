@@ -2,6 +2,7 @@ package fun.fpa.patcher;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
 import android.os.Bundle;
@@ -13,6 +14,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
+import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -25,7 +27,6 @@ import fun.fpa.R;
 import fun.fpa.databinding.ActivityAppPatchConfigBinding;
 import fun.fpa.databinding.AppPatchConfigRootBinding;
 import fun.fpa.provider.SignatureProvider;
-import fun.fpa.utils.ConfigUtils;
 import fun.fpa.utils.DataUtils;
 import fun.fpa.utils.SystemFileSelector;
 
@@ -104,8 +105,7 @@ public class AppPatchConfigActivity extends AppCompatActivity {
             return;
         }
 
-        int savedSignatureIndex = ConfigUtils.readInt("useSignConfig", 0);
-        selectedSignatureIndex = new AtomicInteger(Math.max(0, Math.min(savedSignatureIndex, signConfigs.size() - 1)));
+        selectedSignatureIndex = new AtomicInteger(restoreSignatureSelection());
 
         bindHeader();
         bindContent();
@@ -164,9 +164,31 @@ public class AppPatchConfigActivity extends AppCompatActivity {
         binding.btnStartPatch.setOnClickListener(v -> startPatch());
     }
 
-    /**
-     * 显示SignaturePicker相关内容。
-     */
+    private int restoreSignatureSelection() {
+        SharedPreferences prefs = getSharedPreferences("CONFIG", MODE_PRIVATE);
+        String id = prefs.getString("useSignConfigId", null);
+        if (id != null) {
+            for (int i = 1; i < signConfigs.size(); i++) {
+                SignConfig custom = signConfigs.get(i);
+                if (id.equals(custom.p_custom_id) && new File(custom.path).isFile()) return i;
+            }
+        } else {
+            // The previous picker contained custom entries only. No saved preference means TEST.
+            int old = prefs.getInt("useSignConfig", -1);
+            if (old >= 0 && old < signConfigs.size() - 1) {
+                rememberSignature(old + 1);
+                return new File(signConfigs.get(old + 1).path).isFile() ? old + 1 : 0;
+            }
+        }
+        return 0;
+    }
+
+    private void rememberSignature(int index) {
+        String id = signConfigs.get(index).p_custom_id;
+        getSharedPreferences("CONFIG", MODE_PRIVATE).edit()
+                .putString("useSignConfigId", id == null ? "" : id).remove("useSignConfig").apply();
+    }
+
     private void showSignaturePicker() {
         ArrayList<String> signTitles = new ArrayList<>();
         for (SignConfig sign : signConfigs) {
@@ -176,7 +198,7 @@ public class AppPatchConfigActivity extends AppCompatActivity {
                 .setTitle(R.string.patch_select_signature_title)
                 .setItems(signTitles.toArray(new String[0]), (dialog, which) -> {
                     selectedSignatureIndex.set(which);
-                    ConfigUtils.writeInt("useSignConfig", which);
+                    rememberSignature(which);
                     updateSignatureText();
                 })
                 .show();

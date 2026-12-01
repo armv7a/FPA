@@ -31,7 +31,6 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.PrintWriter;
-import java.security.KeyStore;
 import java.security.cert.X509Certificate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -213,10 +212,7 @@ public class AppPatchHandler {
                 File temp_signed_apk = new File(FPAApp.appContext.getCacheDir() + "/split_cache/" + new File(split_apk_path).getName());
 
                 //获取key签名
-                var keyStore = KeyStore.getInstance(KeyStore.getDefaultType());
-                keyStore.load(new FileInputStream(config.signaturePath.path), config.signaturePath.key.toCharArray());
-
-                var privateKeyEntry =  (KeyStore.PrivateKeyEntry) keyStore.getEntry(config.signaturePath.alias, new KeyStore.PasswordProtection(config.signaturePath.aliasKey.toCharArray()));
+                var privateKeyEntry = SigningKeys.load(config.signaturePath);
                 DefaultApkSignerEngine.SignerConfig signerConfig =
                         new DefaultApkSignerEngine.SignerConfig.Builder(
                                 "CERT", privateKeyEntry.getPrivateKey(), Collections.singletonList((X509Certificate) privateKeyEntry.getCertificate()))
@@ -310,13 +306,10 @@ public class AppPatchHandler {
      */
     private void writeTargetApkNoNested() throws Exception {
         log_print.println("正在加载原始apk中...");
+        var privateKeyEntry = SigningKeys.load(config.signaturePath);
         FileUtils.delete(new File(config.targetApkPath));
         ZFile target = ZFile.openReadWrite(new File(config.targetApkPath),Z_FILE_OPTIONS);
         //获取key签名
-        var keyStore = KeyStore.getInstance(KeyStore.getDefaultType());
-        keyStore.load(new FileInputStream(config.signaturePath.path), config.signaturePath.key.toCharArray());
-
-        var privateKeyEntry =  (KeyStore.PrivateKeyEntry) keyStore.getEntry(config.signaturePath.alias, new KeyStore.PasswordProtection(config.signaturePath.aliasKey.toCharArray()));
         new SigningExtension(SigningOptions.builder()
                 .setMinSdkVersion(29)
                 .setV1SigningEnabled(true)
@@ -413,25 +406,12 @@ public class AppPatchHandler {
      */
     private void writeTargetApk() throws Exception {
         log_print.println("正在加载原始apk中...");
+        var privateKeyEntry = SigningKeys.load(config.signaturePath);
         FileUtils.delete(new File(config.targetApkPath));
         ZFile target = ZFile.openReadWrite(new File(config.targetApkPath),Z_FILE_OPTIONS);
         NestedZip source = target.addNestedZip(file -> "fpa/source.apk", new File(config.sourceApkPath), false);
 
         //获取key签名
-        KeyStore keyStore;
-        try {
-            keyStore = KeyStore.getInstance("JKS");
-            keyStore.load(new FileInputStream(config.signaturePath.path), config.signaturePath.key.toCharArray());
-        }catch (Exception e){
-            try {
-                keyStore = KeyStore.getInstance("PKCS12");
-                keyStore.load(new FileInputStream(config.signaturePath.path), config.signaturePath.key.toCharArray());
-            }catch (Exception e1){
-                keyStore = KeyStore.getInstance("BKS");
-                keyStore.load(new FileInputStream(config.signaturePath.path), config.signaturePath.key.toCharArray());
-            }
-        }
-        var privateKeyEntry =  (KeyStore.PrivateKeyEntry) keyStore.getEntry(config.signaturePath.alias, new KeyStore.PasswordProtection(config.signaturePath.aliasKey.toCharArray()));
         new SigningExtension(SigningOptions.builder()
                 .setMinSdkVersion(29)
                 .setV1SigningEnabled(true)

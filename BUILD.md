@@ -94,6 +94,16 @@ fpa.signing.password=your-password
 release/~FPAApp.Apk
 ```
 
+## 目标 APK 签名
+
+应用内的重打包签名仅作用于目标 APK。默认项使用独立生成的公开 RSA 测试密钥：
+
+- 资源：`AppManager/src/main/assets/target-signing/public-test.p12`（PKCS12），别名 `fpa-target-test`，库密码和条目密码均为 `public-test`。
+- 证书 SHA-256：`59:B4:FB:69:54:D4:1A:70:AE:0D:FC:9E:43:B7:4A:13:E9:50:F7:36:B2:A1:EC:75:AA:5E:C0:3F:B8:5F:AD:D6`。
+- PKCS12 的密钥和证书袋使用 SHA-1/3DES PBE，MAC 使用 SHA-1，以兼容较旧的 Android PKCS12 实现。该保护仅用于格式兼容；私钥和密码都是公开的。
+
+任何人都能以此身份签发更新。不要用它签名管理器、框架或正式发行包。需要私有更新身份时，在签名管理中导入自己的密钥，在补丁配置页选择，并妥善保留原始私钥。已安装应用的更新通常要求签名身份保持一致。
+
 ## 运行时签名校验
 
 `libfpacore.so` 在编译时会把当前签名配置的**证书 SHA-256** 写入二进制。目标 App 启动时会校验已安装的 `fun.fpa` 管理器签名证书，不一致会直接终止进程。
