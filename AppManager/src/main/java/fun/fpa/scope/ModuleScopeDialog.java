@@ -2,6 +2,8 @@ package fun.fpa.scope;
 
 import android.annotation.SuppressLint;
 import android.app.Dialog;
+
+import fun.fpa.ui.DialogInsets;
 import android.app.ProgressDialog;
 import android.content.Context;
 import android.content.Intent;
@@ -59,6 +61,7 @@ public class ModuleScopeDialog {
         Dialog mDialog = new Dialog(mContext, R.style.Theme_FPA_Dialog_FullScreen);
         ModuleScopeRootBinding scopeBinding = ModuleScopeRootBinding.inflate(LayoutInflater.from(mContext), new FrameLayout(mContext), false);
         ViewGroup root = (ViewGroup) scopeBinding.getRoot();
+        DialogInsets.apply(root);
         TextView tv_title = scopeBinding.moduleScopeRootTitle;
         LinearLayout module_list = scopeBinding.moduleScopeRootList;
 

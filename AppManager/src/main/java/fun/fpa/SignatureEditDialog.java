@@ -2,6 +2,8 @@ package fun.fpa;
 
 import android.annotation.SuppressLint;
 import android.app.Dialog;
+
+import fun.fpa.ui.DialogInsets;
 import android.content.Context;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -51,6 +53,7 @@ public class SignatureEditDialog {
         Dialog mDialog = new Dialog(mContext, R.style.Theme_FPA_Dialog_FullScreen);
         SignatureEditBinding editBinding = SignatureEditBinding.inflate(LayoutInflater.from(mContext), new FrameLayout(mContext), false);
         ViewGroup root = (ViewGroup) editBinding.getRoot();
+        DialogInsets.apply(root);
         editBinding.btnAdd.setOnClickListener(v -> SystemFileSelector.selectFiles(mContext.getString(R.string.signature_select_file_title),"*/*", this::preAddSign));
 
         ll = editBinding.signContent;
