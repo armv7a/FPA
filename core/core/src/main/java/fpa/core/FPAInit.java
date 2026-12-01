@@ -106,8 +106,6 @@ public class FPAInit {
 
             showDebugBuildToast();
             initModules();
-
-            doLoop();
         }catch (Throwable e){
             FPAHook.log0(TAG,"create app failed " + Log.getStackTraceString(e));
         }
@@ -468,27 +466,6 @@ public class FPAInit {
         }
     }
 
-    /**
-     * 保留一个轻量后台线程，兼容旧流程中的循环保活逻辑。
-     */
-    private static void doLoop(){
-        new Thread(()->{
-            while (true){
-                try {
-                    Thread.sleep(1000);
-                } catch (InterruptedException e) {
-                    throw new RuntimeException(e);
-                }
-
-                if (System.currentTimeMillis() < 999L){
-                    FPAHook.log0(TAG,"loop");
-                }else {
-                    break;
-                }
-
-            }
-        }).start();;
-    }
     /**
      * 调试签名构建时，在目标应用启动后提示仅供测试使用。
      */
