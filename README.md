@@ -1,3 +1,10 @@
+> **Upstream notice**
+>
+> The original source code of this application was published on Telegram at
+> <https://t.me/QToolCI/663>.
+>
+> A backup of that original code is kept in this repository's `origin` branch.
+
 # FPA
  FPA 免root xposed框架
 开源仅供参考,BUG反馈请移步FunBox群组
